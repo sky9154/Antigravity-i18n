@@ -9,11 +9,13 @@ DEFAULT_APP_DIR = (
 )
 
 UI_PROP_KEYS = {
-  "label", "title", "description", "placeholder", "searchPlaceholder", "message", "detail",
-  "tooltip", "aria-label", "ariaLabel", "text", "header", "subtitle", "confirmText",
-  "cancelText", "confirmLabel", "cancelLabel", "emptyText", "helperText", "buttonText", "caption",
-  "heading", "subtext", "hint", "badge", "okText", "errorMessage", "successMessage",
-  "emptyMessagePlural", "layout"
+  "label", "title", "description", "shortDescription", "placeholder", "searchPlaceholder",
+  "message", "detail", "tooltip", "tooltipText", "aria-label", "ariaLabel", "accessibilityLabel",
+  "text", "accessText", "header", "subtitle", "planSubtitle", "confirmText", "cancelText",
+  "confirmLabel", "cancelLabel", "emptyText", "helperText", "buttonText", "caption", "heading",
+  "calloutHeading", "subtext", "hint", "badge", "okText", "errorMessage", "successMessage",
+  "emptyMessagePlural", "layout", "newTabLabel", "linkLabel", "chipLabel", "deleteTitle",
+  "workspaceLabel"
 }
 
 ICON_PROP_KEYS = {"icon", "iconName"}
@@ -41,7 +43,7 @@ TAILWIND_PREFIXES = (
   "bottom-", "left-", "right-", "inset-", "font-", "leading-", "tracking-", "select-",
   "pointer-events-", "hover:", "focus:", "focus-within:", "focus-visible:", "group-hover:",
   "group-focus:", "can-hover:", "dark:", "sm:", "md:", "lg:", "xl:", "data-[", "group-has-[",
-  "has-["
+  "has-[", "aria-disabled:", "aria-selected:", "aria-expanded:", "aria-checked:", "group-data-["
 )
 
 TAILWIND_EXACT_TOKENS = {
@@ -57,7 +59,9 @@ TECH_DEBUG_SUBSTRINGS = (
   "disposable on itself", "use client", "noopener", "noreferrer", "RFC 3339", "CRON_TZ=",
   "dirname(", "NAVIGATION_BLOCKED:", "PAGE_NOT_FOUND:", "Expected a function",
   "Expected function, string", "Expected usable value", "Invalid list", "Invalid PDF viewer",
-  "must be of type", "The value of type", '== "', "grpc", "protobuf"
+  "must be of type", "The value of type", '== "', "grpc", "protobuf", "Invariant failed:",
+  "Base UI:", "HINT: Stack shows", "Array must contain", "String must contain",
+  "script-src ", "must return TextNode", "must return ElementNode"
 )
 
 STANDARD_ELECTRON_MENUS = [

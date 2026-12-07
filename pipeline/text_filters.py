@@ -91,7 +91,9 @@ def is_english_sentence_or_label(text: str) -> bool:
 
   s = text.strip()
   if " " not in s:
-    return bool(re.match(r"^[A-Z][a-z]{2,24}(?:[.!?…]|\\u2026)*$", s))
+    return bool(
+      re.match(r"^[A-Z][a-z]{2,24}(?:-[A-Za-z][a-z]{1,20})*(?:[.!?…]|\\u2026)*$", s)
+    )
 
   if s.count("{") > 2 or s.count(";") > 1 or "=>" in s or "function(" in s:
     return False

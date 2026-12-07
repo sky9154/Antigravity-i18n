@@ -158,6 +158,12 @@ def extract_jsx_children(main_js: str, icon_names: Counter) -> Counter:
   or_fallback_re = re.compile(
     r"""\|\|\s*"(?P<val>[A-Z][^"\\\r\n]{2,120})["]"""
   )
+  nullish_fallback_re = re.compile(
+    r"""\?\?\s*"(?P<val>[A-Z][^"\\\r\n]{2,140})["]"""
+  )
+  children_prop_re = re.compile(
+    r"""\bchildren\s*:\s*"(?P<val>[A-Z][^"\\\r\n]{2,140})["]"""
+  )
   placeholder_pair_re = re.compile(
     r"""\|\|\s*"(?P<p1>[A-Z][^"\\\r\n]{2,100})"\s*\+\s*\([^?:]{1,30}\?\s*"(?P<p2>[^"\\\r\n]{2,60})"\s*:\s*""\)"""
   )
@@ -212,6 +218,12 @@ def extract_jsx_children(main_js: str, icon_names: Counter) -> Counter:
   for match in or_fallback_re.finditer(main_js):
     add_val(match.group("val"))
 
+  for match in nullish_fallback_re.finditer(main_js):
+    add_val(match.group("val"))
+
+  for match in children_prop_re.finditer(main_js):
+    add_val(match.group("val"))
+
   for match in placeholder_pair_re.finditer(main_js):
     combined = f"{decode_js_escapes(match.group('p1'))}{decode_js_escapes(match.group('p2'))}".strip()
     if is_english_sentence_or_label(combined) and combined not in icon_names:
@@ -256,7 +268,7 @@ def extract_jsx_children(main_js: str, icon_names: Counter) -> Counter:
 
 def extract_templates(main_js: str) -> Counter:
   template_hits = Counter()
-  tpl_re = re.compile(r"""`([^`\\]{0,200}\$\{[^`]{1,120}[^`\\]{0,120})`""")
+  tpl_re = re.compile(r"""`((?:\\.|[^`\\]){0,200}\$\{[^`]{1,120}(?:\\.|[^`\\]){0,120})`""")
   ternary_tpl_re = re.compile(
     r"""`\$\{[^}`]*\?\s*"(?P<p1>[A-Za-z]{2,20})"\s*:\s*"(?P<p2>[A-Za-z]{2,20})"\}\s+\$\{[^}`]+\}`"""
   )
@@ -269,7 +281,10 @@ def extract_templates(main_js: str) -> Counter:
   compact_dur_re = re.compile(
     r"""`((?:\$\{[^}`]{1,40}\}(?:mo|[smhdwy])(?:\s+\$\{[^}`]{1,40}\}(?:mo|[smhdwy]))*))`"""
   )
-  skip_tokens = ("http://", "https://", "px", "rgb(", "var(--", "\n  ", "import ", "export ")
+  skip_tokens = (
+    "http://", "https://", "px", "rgb(", "var(--", "\n  ", "import ", "export ",
+    "\\u0000", "\\u003C", "\\u003c", "(?<="
+  )
 
   for match in tpl_re.finditer(main_js):
     raw_tpl = match.group(0)[1:-1]
